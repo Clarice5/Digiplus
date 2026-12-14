@@ -1,4 +1,4 @@
-
+﻿
 import csv
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -120,7 +120,7 @@ def process_cell(cell_id, readings, cell_info, totals, incidents):
 
             else:
                 # Previous down period ended
-                if down_count >= 2:
+                if down_count >= 3:
                     incidents.append({
                         "cell_id": cell_id,
                         "site_id": cell_info["site_id"],
@@ -136,7 +136,7 @@ def process_cell(cell_id, readings, cell_info, totals, incidents):
         else:
 
             # Close the previous down period
-            if down_count >= 2:
+            if down_count >= 3:
                 incidents.append({
                     "cell_id": cell_id,
                     "site_id": cell_info["site_id"],
@@ -149,7 +149,7 @@ def process_cell(cell_id, readings, cell_info, totals, incidents):
             down_count = 0
 
     # Handle downtime continuing until the last reading
-    if down_count >= 2:
+    if down_count >= 3:
         incidents.append({
             "cell_id": cell_id,
             "site_id": cell_info["site_id"],

@@ -41,3 +41,6 @@ Median of 3 runs on 278,811 rows.
 |---|---|
 | 1 | 13,344 |
 | 4 | 71,612 |
+## Change request
+
+After running pipeline_workers.py, run: python apply_late.py (needs kpi_late.csv). It upserts only the late rows, so the main feed is not re-read. An incident now needs 3 down intervals in a row, not 2.
